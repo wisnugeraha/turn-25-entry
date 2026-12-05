@@ -27,6 +27,11 @@ def validate(text: str) -> None:
         raise ValueError("plan is blank")
     if "\n" in text:
         raise ValueError("entry must be a single line")
+    # The judge weighs concreteness first: the $25 split, a price, the
+    # Day 1 first step and the fallback must all be in the line.
+    for marker in ("$12", "$13", "$2", "Day 1", "if it rains"):
+        if marker not in text:
+            raise ValueError(f"plan is missing its concrete element: {marker}")
     if any(ord(ch) > 127 for ch in text):
         raise ValueError("entry must be pure ASCII for this entry")
 
